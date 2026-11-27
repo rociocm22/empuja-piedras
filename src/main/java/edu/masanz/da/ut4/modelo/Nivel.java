@@ -6,10 +6,42 @@ import edu.masanz.da.ut4.vista.consola.GUI;
 
 public class Nivel {
 
+    private String titulo;
+    private String nivel;
+    private int numNivel;
+    private String nivelInicial;
+    private String nivelActual;
+    private Personaje personaje;
+
+
     public Nivel(String titulo, String nivel, int numNivel) {
+      this.titulo = titulo;
+      this.numNivel = numNivel;
+      this.nivelInicial = nivel;
+      this.nivelActual = nivel;
+
+      // Personaje personaje = new Personaje();
+      personaje.getFila();
+      personaje.getColumna();
+
+      //TODO Localiza al personaje; si no hay ninguna casilla J, rechaza la construcción con una RuntimeException.
     }
 
     public Personaje buscarPersonaje() {
+        int fila = 0;
+        int columna = 0;
+        for (int i = 0; i < nivelActual.length(); i++) {
+            char c = nivelActual.charAt(i);
+            if (c == '\n') {
+                fila++;
+                columna = 0;
+            }
+            if (c == 'J') {
+                return new Personaje(personaje.getFila(), personaje.getColumna());
+            }
+
+
+        }
         return null;
     }
 
@@ -25,6 +57,12 @@ public class Nivel {
     }
 
     public int getFilas() {
+        //int cantiFilas = nivelActual;
+        //for (int i = 0; i < cantiFilas; i++) {
+
+        //}
+
+
         return 0;
     }
 
