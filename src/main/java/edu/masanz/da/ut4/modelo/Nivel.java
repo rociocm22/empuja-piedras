@@ -24,13 +24,6 @@ public class Nivel {
         if (personaje == null) {
             throw new RuntimeException("No se encontro al personaje");
         }
-
-
-      //TODO Localiza al personaje; si no hay ninguna casilla J, rechaza la construcción con una RuntimeException.
-        //  if (c == '-') {
-        //      numNivel++;
-        //  }
-
     }
 
     //TODO mejorar metodo con getFilas getColumnas
@@ -77,8 +70,12 @@ public class Nivel {
     }
 
 
-
     public void modificarCasilla(int fila, int columna, String casilla) {
+        if (contiene(fila, columna)) {
+            int idx = fila * (getColumnas() + 1) + columna;
+            nivelActual = nivelActual.substring(0, idx)
+                    + casilla + nivelActual.substring(idx + 1);
+        }
     }
 
     public boolean contiene(int fila, int columna) {
@@ -114,34 +111,88 @@ public class Nivel {
     }
 
     public boolean estaTerminada() {
-        return false;
+        return !nivelActual.contains(Const.PIEDRA);
     }
 
+
+    //TODO Realiza un desplazamiento o un empuje según las reglas descritas.
+    // Devuelve true si se realiza y false si se rechaza. También rechaza null,
+    // direcciones distintas de W/A/S/D y movimientos con el nivel terminado.
+    // Una cadena como DD no representa dos movimientos.
     public boolean mover(String accion) {
-        return false;
+        int movimientoFil;
+        int movimientoCol;
+
+        switch (accion.toUpperCase()) {
+            case "W" -> {
+                movimientoFil = personaje.getFila()-1;
+
+            }
+            case "S" -> {
+                movimientoFil = personaje.getFila()+1;
+
+            }
+            case "A" -> {
+                movimientoCol = personaje.getColumna()-1;
+
+            }
+            case "D" -> {
+                movimientoCol = personaje.getColumna()+1;
+            }
+            default -> {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public void mostrarMapa() {
+        GUI.nuevaLinea();
+        for (int i = 0; i < getFilas(); i++) {
+            for (int j = 0; j < getColumnas(); j++) {
+                GUI.mostrarCasilla(obtenerCasilla(i, j));
+            }
+            GUI.nuevaLinea();
+        }
     }
 
     public void gestionarAccion(String accion) {
+        if (accion.equals("0")) {
+            return;
+        }
+        if (mover(accion)) {
+            GUI.pedirAccion();
+        } else {
+            GUI.mostrarMensaje("Ingreso inválido");
+        }
     }
 
     public String getTitulo() {
-        return null;
+        return titulo;
     }
 
     public void reiniciar() {
+        nivelActual = nivelInicial;
+        personaje = buscarPersonaje();
     }
 
     public void siguienteNivel() {
+        Nivel nivel = Util.generarNivel(numNivel+1);
+        if (nivel != null) {
+            nivelActual = nivel.getNivelInicial();
+            titulo = nivel.getTitulo();
+            nivelInicial = nivel.getNivelInicial();
+            personaje = buscarPersonaje();
+            numNivel = nivel.getNumNivel();
+        }
     }
 
     public int getNumNivel() {
-        return 0;
+        return numNivel;
     }
 
     public String getNivelInicial() {
-        return null;
+        return nivelInicial;
     }
 }
