@@ -120,31 +120,64 @@ public class Nivel {
     // direcciones distintas de W/A/S/D y movimientos con el nivel terminado.
     // Una cadena como DD no representa dos movimientos.
     public boolean mover(String accion) {
-        int movimientoFil;
-        int movimientoCol;
+
+        if (accion == null || estaTerminada()) {
+            return false;
+        }
+        int fila = personaje.getFila();
+        int columna = personaje.getColumna();
+
+        int movimientoFil = fila;
+        int movimientoCol = columna;
 
         switch (accion.toUpperCase()) {
-            case "W" -> {
-                movimientoFil = personaje.getFila()-1;
-
-            }
-            case "S" -> {
-                movimientoFil = personaje.getFila()+1;
-
-            }
-            case "A" -> {
-                movimientoCol = personaje.getColumna()-1;
-
-            }
-            case "D" -> {
-                movimientoCol = personaje.getColumna()+1;
-            }
+            case "W" -> movimientoFil--;
+            case "S" -> movimientoFil++;
+            case "A" -> movimientoCol--;
+            case "D" -> movimientoCol++;
             default -> {
                 return false;
             }
         }
 
+        if (!contiene(movimientoFil, movimientoCol)) {
+            return false;
+        }
+
+        String casilla = obtenerCasilla(movimientoFil, movimientoCol);
+
+        if (casilla.equals(Const.PIEDRA)) {
+
+            int filaPiedra = movimientoFil + (movimientoFil - fila);
+            int columnaPiedra = movimientoCol + (movimientoCol - columna);
+
+            if (!contiene(filaPiedra, columnaPiedra)) {
+                return false;
+            }
+
+            String siguienteCasilla = obtenerCasilla(filaPiedra, columnaPiedra);
+
+            if (siguienteCasilla.equals(Const.LIBRE)) {
+                modificarCasilla(filaPiedra, columnaPiedra, Const.PIEDRA);
+
+            } else if (siguienteCasilla.equals(Const.DESTINO)) {
+                modificarCasilla(filaPiedra, columnaPiedra, Const.COLOCADA);
+
+            } else {
+                return false;
+            }
+
+        } else if (!casilla.equals(Const.LIBRE)) {
+            return false;
+        }
+
+        modificarCasilla(fila, columna, Const.LIBRE);
+        modificarCasilla(movimientoFil, movimientoCol, Const.JUGADOR);
+
+        personaje.setFila(movimientoFil);
+        personaje.setColumna(movimientoCol);
         return true;
+
     }
 
     public void mostrarMapa() {
@@ -162,7 +195,7 @@ public class Nivel {
             return;
         }
         if (mover(accion)) {
-            GUI.pedirAccion();
+            String nuevaAccion = personaje.;
         } else {
             GUI.mostrarMensaje("Ingreso inválido");
         }
