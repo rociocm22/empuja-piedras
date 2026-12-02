@@ -26,7 +26,7 @@ public class Nivel {
         }
     }
 
-    //TODO mejorar metodo con getFilas getColumnas
+
     public Personaje buscarPersonaje() {
         int longitud = nivelActual.length();
         int fila = 0;
@@ -120,7 +120,6 @@ public class Nivel {
     // direcciones distintas de W/A/S/D y movimientos con el nivel terminado.
     // Una cadena como DD no representa dos movimientos.
     public boolean mover(String accion) {
-
         if (accion == null || estaTerminada()) {
             return false;
         }
@@ -190,15 +189,16 @@ public class Nivel {
         }
     }
 
+
     public void gestionarAccion(String accion) {
         if (accion.equals("0")) {
             return;
         }
-        if (mover(accion)) {
-            String nuevaAccion = personaje.;
-        } else {
-            GUI.mostrarMensaje("Ingreso inválido");
-        }
+//        if (mover(accion)) {
+//            String nuevaAccion = personaje.;
+//        } else {
+//            GUI.mostrarMensaje("Ingreso inválido");
+//        }
     }
 
     public String getTitulo() {
